@@ -1,0 +1,24 @@
+sources:
+  betty-boutique-mysql:
+    kind: mysql
+    host: ${MYSQL_HOST}
+    port: ${MYSQL_PORT}
+    database: ${MYSQL_DATABASE}
+    user: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+
+tools:
+  get-product-price:
+    kind: mysql-sql
+    source: betty-boutique-mysql
+    description: Look up the price of a bird, food, or accessory sold at Betty's Bird Boutique by product name. Pass a full or partial product name. Returns matching products with their prices.
+    parameters:
+      - name: product_name
+        type: string
+        description: Full or partial product name to search for, such as "parrot food" or "cage".
+    statement: |
+      SELECT product_name, price
+      FROM products
+      WHERE product_name LIKE CONCAT('%', ?, '%')
+      ORDER BY product_name
+      LIMIT 10;
